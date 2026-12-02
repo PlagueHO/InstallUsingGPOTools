@@ -99,7 +99,7 @@ If ( (get-wmiobject -Class win32_QuickFixEngineering -Filter "HotfixID = '$KBID'
 # This application or update is not installed - so install it.
 If (-not $Installed) { 
     If ([io.path]::GetExtension($InstallerPath) -eq '.msu') {
-	    [String]$Command="WUSA.EXE $InstallerPath /quiet /norestart)"
+	    [String]$Command="WUSA.EXE $InstallerPath /quiet /norestart"
 		[String]$Type="MSU $KBID"
 	} else {
 	    [String]$Command="$InstallerPath /quiet /norestart"
